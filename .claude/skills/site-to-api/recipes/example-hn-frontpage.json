@@ -1,0 +1,25 @@
+{
+  "name": "example-hn-frontpage",
+  "description": "The Hacker News front page as an API: rank, title, link, and source site for every story. No login required — use this as your first-run smoke test.",
+  "target": {
+    "startUrl": "https://news.ycombinator.com",
+    "requiresAuth": false
+  },
+  "engine": "puppeteer",
+  "steps": [
+    { "action": "goto", "url": "https://news.ycombinator.com", "waitUntil": "domContentLoaded" },
+    { "action": "waitFor", "selector": "tr.athing" },
+    { "action": "extract" }
+  ],
+  "extract": {
+    "itemSelector": "tr.athing",
+    "fields": {
+      "rank": "span.rank",
+      "title": "span.titleline > a",
+      "url": "span.titleline > a::attr(href)",
+      "source": "span.sitestr"
+    }
+  },
+  "output": { "formats": ["json", "csv"], "dir": "output/example-hn-frontpage" },
+  "schedule": { "cron": "0 9 * * *", "enabled": false }
+}

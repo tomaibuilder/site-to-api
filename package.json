@@ -1,0 +1,19 @@
+{
+  "name": "site-to-api",
+  "version": "1.0.0",
+  "description": "Turn any website into an API. Plain English in, clean JSON/CSV out — even behind a login. Powered by Browserless.",
+  "type": "module",
+  "scripts": {
+    "setup": "node .claude/skills/site-to-api/scripts/setup-profile.mjs",
+    "run": "node .claude/skills/site-to-api/scripts/run-recipe.mjs",
+    "schedule": "node .claude/skills/site-to-api/scripts/schedule.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "puppeteer-core": "^23.0.0"
+  },
+  "license": "MIT"
+}

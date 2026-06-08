@@ -1,0 +1,28 @@
+{
+  "name": "example-instagram-ad-funnel",
+  "description": "Scroll your authenticated Instagram feed, capture the sponsored posts (advertiser, caption/CTA, and the destination link), and build a swipe-file of the ad funnels being run at you. Stops at the landing-page link — it never adds to cart or buys anything.",
+  "target": {
+    "startUrl": "https://www.instagram.com/",
+    "requiresAuth": true,
+    "profile": "instagram"
+  },
+  "engine": "puppeteer",
+  "steps": [
+    { "action": "goto", "url": "https://www.instagram.com/", "waitUntil": "domContentLoaded", "timeout": 60000 },
+    { "action": "waitFor", "selector": "article", "timeout": 30000 },
+    { "action": "scroll", "times": 12, "delay": 1500 },
+    { "action": "extract" }
+  ],
+  "extract": {
+    "itemSelector": "article",
+    "fields": {
+      "advertiser": "header a[role='link']",
+      "caption": "h1, div._a9zs",
+      "cta_label": "a[role='link'][target='_blank']",
+      "destination_url": "a[role='link'][target='_blank']::attr(href)"
+    }
+  },
+  "output": { "formats": ["json", "csv"], "dir": "output/example-instagram-ad-funnel" },
+  "schedule": { "cron": "0 8 * * *", "enabled": false },
+  "_note": "Instagram's DOM/class names change often and are obfuscated. Treat the selectors above as a STARTING POINT — on first run, ask Claude (via the site-to-api skill) to open the live page, read the real markup, and rewrite extract.itemSelector + fields. This is expected and is exactly what the skill's compile + self-verify loop is for."
+}
