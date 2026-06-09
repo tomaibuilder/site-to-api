@@ -53,7 +53,7 @@ endpoint. It hides `navigator.webdriver`, spoofs fingerprints, and can auto-solv
 - **Minimal query:**
   ```graphql
   mutation Scrape {
-    goto(url: "https://news.ycombinator.com", waitUntil: domContentLoaded) { status }
+    goto(url: "https://news.ycombinator.com", waitUntil: domcontentloaded) { status }
     text { text }
   }
   ```

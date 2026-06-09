@@ -39,7 +39,7 @@ console.log(`\n🌐 Spinning up a cloud browser for profile "${profileName}"…`
 const browser = await puppeteer.connect({ browserWSEndpoint });
 const page = await browser.newPage();
 await page.setViewport({ width: 1366, height: 900 });
-await page.goto(startUrl, { waitUntil: 'domContentLoaded', timeout: 60000 });
+await page.goto(startUrl, { waitUntil: 'domcontentloaded', timeout: 60000 });
 
 const cdp = await page.createCDPSession();
 const { liveURL } = await cdp.send('Browserless.liveURL', { timeout: 600000 });

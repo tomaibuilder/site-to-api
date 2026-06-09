@@ -57,6 +57,10 @@ plain-English request
 A **recipe** is a small JSON file: the target URL, the steps to reach the data, the fields to
 pull, and an optional schedule. See [`recipes/_schema.md`](.claude/skills/site-to-api/recipes/_schema.md).
 
+### Smarter authoring (optional Browserless MCP)
+
+This repo ships a committed [`.mcp.json`](.mcp.json) for the [Browserless MCP server](https://docs.browserless.io/mcp/browserless-mcp-server/setup). When it's connected, Claude inspects live pages with `browserless_smartscraper` to discover selectors instead of guessing them — fewer "zero rows" retries. The token is read from the `BROWSERLESS_TOKEN` environment variable (the config holds no secret, so it's safe in a public repo). Scheduled runs don't use the MCP; they always run through `run-recipe.mjs`, so a recipe authored with the MCP still runs unattended.
+
 ## Setup
 
 1. **Node 18+** and a free **Browserless** token → https://www.browserless.io

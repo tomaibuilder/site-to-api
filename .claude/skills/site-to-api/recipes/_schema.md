@@ -19,7 +19,7 @@ reads it, drives a real browser on Browserless, and writes JSON + CSV.
   "proxy": { "residential": false, "sticky": false },
 
   "steps": [
-    { "action": "goto",    "url": "https://...", "waitUntil": "domContentLoaded", "timeout": 45000 },
+    { "action": "goto",    "url": "https://...", "waitUntil": "domcontentloaded", "timeout": 45000 },
     { "action": "waitFor", "selector": ".feed", "timeout": 30000 },
     { "action": "scroll",  "times": 6, "delay": 1200 },
     { "action": "click",   "selector": ".load-more", "waitMs": 1500 },

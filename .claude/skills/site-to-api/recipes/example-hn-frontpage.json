@@ -7,7 +7,7 @@
   },
   "engine": "puppeteer",
   "steps": [
-    { "action": "goto", "url": "https://news.ycombinator.com", "waitUntil": "domContentLoaded" },
+    { "action": "goto", "url": "https://news.ycombinator.com", "waitUntil": "domcontentloaded" },
     { "action": "waitFor", "selector": "tr.athing" },
     { "action": "extract" }
   ],

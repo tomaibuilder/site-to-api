@@ -74,7 +74,9 @@ async function runPuppeteer(recipe) {
       switch (step.action) {
         case 'goto':
           await page.goto(step.url || recipe.target.startUrl, {
-            waitUntil: step.waitUntil || 'domContentLoaded',
+            // puppeteer-core only accepts lowercase values (domcontentloaded, load,
+            // networkidle0/2). Lowercase so recipes can use any casing safely.
+            waitUntil: (step.waitUntil || 'domcontentloaded').toLowerCase(),
             timeout: step.timeout || 45000,
           });
           break;

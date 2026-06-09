@@ -15,9 +15,39 @@ you can re-run or schedule — that's what makes a website behave like an API.
 - `recipes/_schema.md` — the recipe JSON shape.
 - `references/ethics-and-limits.md` — guardrails (own accounts, no purchases, respect ToS).
 
+## Execution model (two engines, one backend)
+
+Both paths run on the same Browserless account. Use the right one for the moment:
+
+- **Authoring (interactive):** if the **`browserless` MCP** is connected (tools like
+  `browserless_smartscraper`, `browserless_function`, `browserless_agent`), use it to explore
+  the live page, discover selectors, and validate extraction *before* you commit a recipe. It's
+  faster and more reliable than guessing markup. If the MCP isn't available, fall back to opening
+  the page via the script / `/content` and reading the DOM.
+- **Production (unattended):** the saved recipe always runs through
+  `scripts/run-recipe.mjs`. Scheduled runs (cron/launchd) have **no MCP client**, so the recipe
+  must be self-contained and runnable by the script alone. The MCP helps you *write* the recipe;
+  it never replaces it.
+
 ## The workflow
 
 Work through these phases in order. Confirm with the user at each gate.
+
+**You run the commands, not the user.** This skill is prompt-driven: the user describes
+what they want and you execute it. Always `cd` into the repo root first, then run the scripts
+yourself via the Bash tool. The only things the user does by hand are (a) paste their
+Browserless token and (b) click the live login link in Phase 2. Never hand the user a list of
+`node` commands to run themselves.
+
+### Phase 0 — Setup (first invocation only)
+If `node_modules/` or `.env` is missing, set the project up yourself from the repo root:
+```
+npm install
+cp -n .env.example .env
+```
+Then ask the user for their Browserless token (free at https://www.browserless.io) and write it
+into `.env` as `BROWSERLESS_TOKEN`. Confirm a clean install (`npm install` should report 0
+vulnerabilities) before moving on. If setup already exists, skip straight to Phase 1.
 
 ### Phase 1 — Intake
 Establish, in plain language:
@@ -43,9 +73,13 @@ Write a recipe JSON into `recipes/<name>.json` following `recipes/_schema.md`:
   only for known bot-protected targets like LinkedIn.
 - Order the **steps** (`goto` → `waitFor` → `scroll`/`click` → `extract`).
 - Define **extract.itemSelector** + **fields** (use `::attr(name)` to read attributes).
-- If you don't know the real selectors yet, **open the page first** (use the no-auth
-  engine, `/content`, or ask the user to paste the relevant HTML) and read the actual markup.
-  Do not invent selectors for sites you haven't inspected.
+- If you don't know the real selectors yet, **inspect the page first** — never invent selectors
+  for a site you haven't looked at:
+  - **Preferred (MCP connected):** call `browserless_smartscraper` on the URL to pull the
+    structure and candidate fields, then `browserless_function` to dry-run your `itemSelector` +
+    `fields` and confirm they return clean rows. Bake the proven selectors into the recipe.
+  - **Fallback (no MCP):** open the page via the no-auth engine / `/content`, or ask the user to
+    paste the relevant HTML, and read the actual markup.
 
 Show the user the recipe and confirm before running.
 

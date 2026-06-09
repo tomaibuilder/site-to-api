@@ -8,7 +8,7 @@
   },
   "engine": "puppeteer",
   "steps": [
-    { "action": "goto", "url": "https://www.instagram.com/", "waitUntil": "domContentLoaded", "timeout": 60000 },
+    { "action": "goto", "url": "https://www.instagram.com/", "waitUntil": "domcontentloaded", "timeout": 60000 },
     { "action": "waitFor", "selector": "article", "timeout": 30000 },
     { "action": "scroll", "times": 12, "delay": 1500 },
     { "action": "extract" }
