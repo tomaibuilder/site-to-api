@@ -5,7 +5,7 @@ site — even one behind a login — and get back clean **JSON + CSV**. Save it 
 re-run or schedule it, and that website now behaves like an API endpoint you own.
 
 Built as a [Claude Code](https://claude.com/claude-code) skill. Runs on a real cloud browser via
-[**Browserless**](https://www.browserless.io).
+[**Browserless**](https://www.browserless.io/?utm_source=git&utm_medium=creator&utm_campaign=tom-crawshaw-site).
 
 ---
 
@@ -59,11 +59,11 @@ pull, and an optional schedule. See [`recipes/_schema.md`](.claude/skills/site-t
 
 ### Smarter authoring (optional Browserless MCP)
 
-This repo ships a committed [`.mcp.json`](.mcp.json) for the [Browserless MCP server](https://docs.browserless.io/mcp/browserless-mcp-server/setup). When it's connected, Claude inspects live pages with `browserless_smartscraper` to discover selectors instead of guessing them — fewer "zero rows" retries. The token is read from the `BROWSERLESS_TOKEN` environment variable (the config holds no secret, so it's safe in a public repo). Scheduled runs don't use the MCP; they always run through `run-recipe.mjs`, so a recipe authored with the MCP still runs unattended.
+This repo ships a committed [`.mcp.json`](.mcp.json) for the [Browserless MCP server](https://docs.browserless.io/mcp/browserless-mcp-server/setup?utm_source=git&utm_medium=creator&utm_campaign=tom-crawshaw-site). When it's connected, Claude inspects live pages with `browserless_smartscraper` to discover selectors instead of guessing them — fewer "zero rows" retries. The token is read from the `BROWSERLESS_TOKEN` environment variable (the config holds no secret, so it's safe in a public repo). Scheduled runs don't use the MCP; they always run through `run-recipe.mjs`, so a recipe authored with the MCP still runs unattended.
 
 ## Setup
 
-1. **Node 18+** and a **Browserless** account and API token from https://www.browserless.io. The free tier covers the public examples (like the Hacker News one). The authenticated examples, including Instagram, use Browserless Authenticated Profiles, which needs the Prototyping plan or above. Use code **CRAWSHAW** for a [free month of Prototyping](https://www.browserless.io/signup/email?plan=prototyping&utm_source=git&utm_medium=creator&utm_campaign=tom-crawshaw-site).
+1. **Node 18+** and a **Browserless** account and API token from https://www.browserless.io/?utm_source=git&utm_medium=creator&utm_campaign=tom-crawshaw-site. The free tier covers the public examples (like the Hacker News one). The authenticated examples, including Instagram, use Browserless Authenticated Profiles, which needs the Prototyping plan or above. Use code **CRAWSHAW** for a [free month of Prototyping](https://www.browserless.io/signup/email?plan=prototyping&utm_source=git&utm_medium=creator&utm_campaign=tom-crawshaw-site).
 2. `npm install`
 3. `cp .env.example .env` and paste your token
 4. Run the no-auth example to confirm it works (above)
@@ -79,4 +79,4 @@ guardrails: [`references/ethics-and-limits.md`](.claude/skills/site-to-api/refer
 ---
 
 Built by [Tom Crawshaw](https://www.theaiarchitects.com) — I teach operators to build AI systems
-like this. Powered by [Browserless](https://www.browserless.io). MIT licensed.
+like this. Powered by [Browserless](https://www.browserless.io/?utm_source=git&utm_medium=creator&utm_campaign=tom-crawshaw-site). MIT licensed.
