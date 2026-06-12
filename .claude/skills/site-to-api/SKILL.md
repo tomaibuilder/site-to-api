@@ -45,8 +45,8 @@ If `node_modules/` or `.env` is missing, set the project up yourself from the re
 npm install
 cp -n .env.example .env
 ```
-Then ask the user for their Browserless token (free at https://www.browserless.io) and write it
-into `.env` as `BROWSERLESS_TOKEN`. Confirm a clean install (`npm install` should report 0
+Then ask the user for their Browserless token (from https://www.browserless.io) and write it
+into `.env` as `BROWSERLESS_TOKEN`. The free tier works for public sites. Authenticated Profiles (used by any login-gated recipe, including the Instagram example) requires the Prototyping plan or above. Code CRAWSHAW gives a [free month of Prototyping](https://www.browserless.io/signup/email?plan=prototyping&utm_source=git&utm_medium=creator&utm_campaign=tom-crawshaw-site). Confirm a clean install (`npm install` should report 0
 vulnerabilities) before moving on. If setup already exists, skip straight to Phase 1.
 
 ### Phase 1 — Intake

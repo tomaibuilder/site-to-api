@@ -27,7 +27,7 @@ You describe the data. Claude compiles it into a recipe and runs it. You get a f
 
 ```bash
 npm install
-cp .env.example .env          # paste your free Browserless token
+cp .env.example .env          # paste your Browserless token (Prototyping plan for the Instagram step)
 npm run -- run example-hn-frontpage
 ```
 → `output/example-hn-frontpage/latest.csv` — the Hacker News front page as structured data.
@@ -63,7 +63,7 @@ This repo ships a committed [`.mcp.json`](.mcp.json) for the [Browserless MCP se
 
 ## Setup
 
-1. **Node 18+** and a free **Browserless** token → https://www.browserless.io
+1. **Node 18+** and a **Browserless** account and API token from https://www.browserless.io. The free tier covers the public examples (like the Hacker News one). The authenticated examples, including Instagram, use Browserless Authenticated Profiles, which needs the Prototyping plan or above. Use code **CRAWSHAW** for a [free month of Prototyping](https://www.browserless.io/signup/email?plan=prototyping&utm_source=git&utm_medium=creator&utm_campaign=tom-crawshaw-site).
 2. `npm install`
 3. `cp .env.example .env` and paste your token
 4. Run the no-auth example to confirm it works (above)

@@ -4,7 +4,7 @@ You don't run commands. You talk to Claude. The `site-to-api` skill does the res
 
 ## The only thing you do yourself
 
-Get a free Browserless token at https://www.browserless.io (sign up, copy your API key). That's the one credential Claude can't fetch for you. Keep it handy for the setup step below.
+Get a Browserless token at https://www.browserless.io (sign up, copy your API key). The free tier runs the public examples. The Instagram and other login-gated flows use Authenticated Profiles, which requires the Prototyping plan or above. Code CRAWSHAW gets you a [free month of Prototyping](https://www.browserless.io/signup/email?plan=prototyping&utm_source=git&utm_medium=creator&utm_campaign=tom-crawshaw-site). That's the one credential Claude can't fetch for you. Keep it handy for the setup step below.
 
 ## 1. Set it up
 

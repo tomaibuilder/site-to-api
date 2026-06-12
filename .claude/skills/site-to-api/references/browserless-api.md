@@ -11,7 +11,7 @@ minimum you (and Claude) need to know to build recipes. Full docs: https://docs.
 
 ## Authenticated profiles (the headline feature)
 
-Log into a gated site **once**, reuse the session **forever**. No re-auth loops, no 2FA hell.
+Authenticated Profiles (Prototyping plan or above): log into a gated site **once** and reuse the saved session across runs. The saved state is a point-in-time snapshot, and profiles left unused for around 30 days are cleaned up, so refresh long-lived ones.
 
 1. **Connect + interactive login** (handled by `setup-profile.mjs`):
    ```js
