@@ -13,20 +13,24 @@ minimum you (and Claude) need to know to build recipes. Full docs: https://docs.
 
 Authenticated Profiles (Prototyping plan or above): log into a gated site **once** and reuse the saved session across runs. The saved state is a point-in-time snapshot, and profiles left unused for around 30 days are cleaned up, so refresh long-lived ones.
 
-1. **Connect + interactive login** (handled by `setup-profile.mjs`):
+1. **Create + interactive login** (handled by `setup-profile.mjs`). To *create* a profile you POST to `/profile` and connect to the `connect` URL it returns. Do **not** use `?profile=<name>` here, that loads an existing profile and 404s if it doesn't exist yet:
    ```js
-   const browser = await puppeteer.connect({
-     browserWSEndpoint: `wss://production-sfo.browserless.io?token=${TOKEN}&profile=acme`
-   });
+   // create the profile session, get its connect URL
+   const session = await fetch(
+     `https://production-sfo.browserless.io/profile?token=${TOKEN}&timeout=600000`,
+     { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: 'acme' }) }
+   ).then((r) => r.json());
+
+   const browser = await puppeteer.connect({ browserWSEndpoint: session.connect });
    const page = await browser.newPage();
    await page.goto('https://app.example.com/login');
    const cdp = await page.createCDPSession();
    const { liveURL } = await cdp.send('Browserless.liveURL', { timeout: 600000 });
-   // → open liveURL, log in, close the tab
+   // open liveURL, log in, close the tab
    await new Promise((r) => cdp.on('Browserless.liveComplete', r));
    await cdp.send('Browserless.saveProfile', { name: 'acme' });
    ```
-2. **Reuse** on any endpoint with `&profile=acme`:
+2. **Reuse** an existing profile on any browser-launching endpoint with `&profile=acme` (this is the *load* path, used by `run-recipe.mjs`):
    ```js
    const browserWSEndpoint = `wss://production-sfo.browserless.io?token=${TOKEN}&profile=acme`;
    // the session is already logged in

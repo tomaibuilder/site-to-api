@@ -17,7 +17,7 @@ import puppeteer from 'puppeteer-core';
 
 const TOKEN = process.env.BROWSERLESS_TOKEN;
 const REGION = process.env.BROWSERLESS_REGION || 'production-sfo';
-const WS = `wss://${REGION}.browserless.io`;
+const HTTP = `https://${REGION}.browserless.io`;
 
 const [, , profileName, loginUrl] = process.argv;
 
@@ -32,11 +32,21 @@ if (!profileName) {
 
 const startUrl = loginUrl || 'https://example.com';
 
-const browserWSEndpoint = `${WS}?token=${TOKEN}&profile=${encodeURIComponent(profileName)}`;
-
 console.log(`\n🌐 Spinning up a cloud browser for profile "${profileName}"…`);
 
-const browser = await puppeteer.connect({ browserWSEndpoint });
+// Create a dedicated profile session and get its connect URL
+const session = await fetch(`${HTTP}/profile?token=${TOKEN}&timeout=600000`, {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ name: profileName }),
+}).then((r) => r.json());
+
+if (!session.connect) {
+  console.error('❌ Failed to create profile session:', JSON.stringify(session));
+  process.exit(1);
+}
+
+const browser = await puppeteer.connect({ browserWSEndpoint: session.connect });
 const page = await browser.newPage();
 await page.setViewport({ width: 1366, height: 900 });
 await page.goto(startUrl, { waitUntil: 'domcontentloaded', timeout: 60000 });
